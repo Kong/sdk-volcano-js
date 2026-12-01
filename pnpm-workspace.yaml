@@ -38,6 +38,9 @@ overrides:
   # test-exclude resolves a minimatch release with a globparts denial-of-service
   # advisory; 11.0.1 is patched and keeps the named minimatch export it calls.
   'minimatch@>=7.0.0 <11.0.1': ^11.0.1
+  # Stryker's execa resolves a cross-spawn release with a Windows batch file
+  # command injection advisory; 7.1.0 is patched.
+  'cross-spawn@>=7.0.0 <7.1.0': ^7.1.0
 
 allowBuilds:
   protobufjs: true
