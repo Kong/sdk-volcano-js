@@ -77,6 +77,19 @@ one advisory and its count. pnpm's `auditConfig.ignoreGhsas` cannot do this: it
 hides the advisory but keeps it in the severity counts. The audit fails while an
 approval names an advisory pnpm no longer reports, so remove it once a fix ships.
 
+The registry is live, so an advisory published against an unchanged dependency
+would fail every pull request. Pull requests and merge groups set `AUDIT_BASE`
+to their base commit; the audit then also audits the base's lockfile in a
+temporary `git worktree` and fails only on unapproved advisories the base
+lacks. It matches advisories by GHSA and package, not version, and reports the
+rest as pre-existing warnings. pnpm counts informational advisories without
+listing them, so a severity whose unlisted count exceeds the base's fails. If
+the base cannot be audited, every unapproved advisory fails. Without
+`AUDIT_BASE`, as on `main` and in releases, every advisory fails; try the
+comparison locally with `AUDIT_BASE=origin/main pnpm run audit`. Scheduled full
+audits with alerts are tracked in
+[VOL-2028](https://konghq.atlassian.net/browse/VOL-2028).
+
 ## Protecting the task graph
 
 A valid task can silently stop enforcing quality if its command becomes

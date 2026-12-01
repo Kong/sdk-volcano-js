@@ -165,7 +165,7 @@ const approvedComments = new Map<string, readonly string[]>([
     ],
   ],
   [
-    'scripts/dependency-audit.test.mts',
+    'scripts/dependency-audit-fixture.mts',
     [
       "// oxlint-disable-next-line typescript/strict-void-return -- promisify's custom overload resolves execFile's { stdout, stderr }.",
     ],

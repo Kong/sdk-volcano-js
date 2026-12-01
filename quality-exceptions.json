@@ -199,7 +199,7 @@
   },
   {
     "rule": "typescript/strict-void-return",
-    "scope": "scripts/dependency-audit.test.mts:run",
+    "scope": "scripts/dependency-audit-fixture.mts:run",
     "rationale": "util.promisify(execFile) resolves with { stdout, stderr } and rejects with an error that carries both, which this script reads. The rule treats promisify's custom-promisify overload, which takes no callback, as a void callback context.",
     "evidence": "https://nodejs.org/api/child_process.html#child_processexecfilefile-args-options-callback documents the promisified result. @types/node declares promisify<TCustom>(fn: CustomPromisify<TCustom>): TCustom; the rule fires even when that overload is selected explicitly."
   },
