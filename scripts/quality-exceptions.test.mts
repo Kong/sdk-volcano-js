@@ -63,7 +63,7 @@ const declarations: [string, string][] = [
   ['src/volcano-auth-facades.ts:authApi.forgotPassword', 'forgotPassword: client.forgotPassword.bind(client)'],
   ['src/volcano-auth-facades.ts:providerRedirect', 'return start;'],
   ['scripts/audit-dependencies.mts:run', 'const run = promisify(execFile);'],
-  ['scripts/dependency-audit.test.mts:run', 'const run = promisify(execFile);'],
+  ['scripts/dependency-audit-fixture.mts:run', 'const run = promisify(execFile);'],
   ['scripts/test-package-quickstart.mts:run', 'const run = promisify(execFile);'],
   ['test/fixtures/published-api/durable.d.ts:Functions.invoke', 'invoke<TPayload = JsonValue, TResult = unknown>('],
   ['test/fixtures/published-api/durable.d.ts:Durable.start', 'start<TInput = JsonValue>('],
