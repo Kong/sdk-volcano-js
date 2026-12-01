@@ -51,6 +51,13 @@ All notable changes to the Volcano SDK will be documented in this file.
   message is unchanged, so existing handling still works. Locks rely on this to
   distinguish contention from a rate limit, and every other method benefits.
 
+## [2.3.1](https://github.com/Kong/volcano-sdk-js/compare/v2.3.0...v2.3.1) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** patch the cross-spawn advisory in Stryker's execa ([#384](https://github.com/Kong/volcano-sdk-js/issues/384)) ([61242fc](https://github.com/Kong/volcano-sdk-js/commit/61242fc5a80cc842d1d8a686765b7d82953b9da3))
+
 ## [2.3.0](https://github.com/Kong/volcano-sdk-js/compare/v2.2.0...v2.3.0) (2026-11-19)
 
 ### Features
