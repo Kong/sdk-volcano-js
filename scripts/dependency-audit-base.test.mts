@@ -59,6 +59,19 @@ await test('dependency audit matches a base advisory at another version', async 
   assert.match(result.stdout, /::warning::GHSA-fixture in quality-fixture \(low\) is pre-existing/u);
 });
 
+await test('dependency audit rejects an advisory the base approves at another version', async (context) => {
+  const result = await baseAuditFixture(context, {
+    baseVersion: '1.0.0',
+    headVersion: '1.0.1',
+    reply: (version) => [200, vulnerableAt(version)],
+    exceptions: [auditException('GHSA-fixture:quality-fixture@1.0.0')],
+    headExceptions: [],
+  });
+  assert.equal(result.code, 1, result.stdout);
+  assert.match(result.stdout, /^::error::GHSA-fixture in quality-fixture \(low\) is new since HEAD\.$/mu);
+  assert.doesNotMatch(result.stdout, /::warning::/u);
+});
+
 await test('dependency audit still rejects stale approvals against a base', async (context) => {
   const result = await baseAuditFixture(context, {
     baseVersion: '1.0.0',

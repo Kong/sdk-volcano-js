@@ -80,8 +80,9 @@ approval names an advisory pnpm no longer reports, so remove it once a fix ships
 The registry is live, so an advisory published against an unchanged dependency
 would fail every pull request. Pull requests and merge groups set `AUDIT_BASE`
 to their base commit; the audit then also audits the base's lockfile in a
-temporary `git worktree` and fails only on unapproved advisories the base
-lacks. It matches advisories by GHSA and package, not version, and reports the
+temporary `git worktree` and fails only on advisories the base lacks or
+approves, since only those the base leaves unapproved already fail its full
+audit. It matches advisories by GHSA and package, not version, and reports the
 rest as pre-existing warnings. pnpm counts informational advisories without
 listing them, so a severity whose unlisted count exceeds the base's fails. If
 the base cannot be audited, every unapproved advisory fails. Without
@@ -89,6 +90,15 @@ the base cannot be audited, every unapproved advisory fails. Without
 comparison locally with `AUDIT_BASE=origin/main pnpm run audit`. Scheduled full
 audits with alerts are tracked in
 [VOL-2028](https://konghq.atlassian.net/browse/VOL-2028).
+
+`pnpm audit` has no baseline option. GitHub's
+[dependency review action](https://github.com/actions/dependency-review-action)
+compares a base and head, but fails only on runtime dependencies by default,
+while this audit covers development tooling, and its `allow-ghsas` skips an
+advisory at every version, so it cannot express version-scoped approvals. It
+also reads GitHub's advisory database through the dependency graph rather than
+the npm registry `pnpm audit` uses on `main` and in releases, needs explicit
+refs for merge groups, and does not run locally.
 
 ## Protecting the task graph
 

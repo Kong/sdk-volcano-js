@@ -76,8 +76,8 @@ async function auditReport(cwd: string): Promise<string> {
   }
 }
 
-async function approvedScopes(): Promise<Set<string>> {
-  const exceptions = array(JSON.parse(await readFile('quality-exceptions.json', 'utf8')));
+async function approvedScopes(directory: string): Promise<Set<string>> {
+  const exceptions = array(JSON.parse(await readFile(join(directory, 'quality-exceptions.json'), 'utf8')));
   return new Set(
     exceptions
       .map((item) => record(item))
@@ -124,7 +124,9 @@ async function removeWorktree(directory: string): Promise<void> {
 }
 
 // Audits the base commit's lockfile in a temporary worktree; pnpm audit reads
-// the lockfile and needs no installed dependencies.
+// the lockfile and needs no installed dependencies. Only advisories the base
+// leaves unapproved, which already fail its full audit, are excused; an
+// approval covers one version, so moving to another version is new.
 async function auditBase(ref: string): Promise<BaseAudit> {
   const { stdout } = await run('git', ['rev-parse', '--verify', '--quiet', '--end-of-options', `${ref}^{commit}`]);
   const directory = await mkdtemp(join(tmpdir(), 'volcano-audit-base-'));
@@ -134,7 +136,9 @@ async function auditBase(ref: string): Promise<BaseAudit> {
     if (audit === undefined) {
       throw new Error(`pnpm audit returned an incomplete report for ${ref}.`);
     }
-    return { keys: new Set(audit.advisories.map((advisory) => advisoryKey(advisory))), countOnly: audit.countOnly };
+    const approved = approvedAdvisories(audit.advisories, await approvedScopes(directory));
+    const unapproved = audit.advisories.filter((advisory) => !approved.includes(advisory));
+    return { keys: new Set(unapproved.map((advisory) => advisoryKey(advisory))), countOnly: audit.countOnly };
   } finally {
     await removeWorktree(directory);
   }
@@ -192,7 +196,7 @@ try {
   const stdout = await auditReport('.');
   process.stdout.write(stdout.endsWith('\n') ? stdout : `${stdout}\n`);
   const head = parseAudit(stdout);
-  const unused = await approvedScopes();
+  const unused = await approvedScopes('.');
   const approved = approvedAdvisories(head?.advisories ?? [], unused);
   if (head === undefined) {
     throw new Error('Dependency audit must report zero advisories at every severity.');

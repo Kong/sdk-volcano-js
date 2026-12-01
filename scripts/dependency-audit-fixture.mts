@@ -202,6 +202,8 @@ interface BaseFixture {
   reply: Reply;
   auditBase?: string;
   exceptions?: readonly unknown[];
+  // Replaces the base's approvals at head.
+  headExceptions?: readonly unknown[];
 }
 
 function git(directory: string, ...args: string[]): Promise<{ stdout: string }> {
@@ -225,6 +227,9 @@ export async function baseAuditFixture(context: TestContext, fixture: BaseFixtur
   await git(directory, 'add', '.');
   await git(directory, 'commit', '--quiet', '--no-verify', '--message', 'Base');
   await writeDependency(directory, fixture.headVersion);
+  if (fixture.headExceptions !== undefined) {
+    await writeFile(join(directory, 'quality-exceptions.json'), JSON.stringify(fixture.headExceptions));
+  }
   const result = await runAudit(directory, port, requests, fixture.auditBase ?? 'HEAD');
   const { stdout } = await git(directory, 'worktree', 'list', '--porcelain');
   assert.equal(stdout.match(/^worktree /gmu)?.length, 1, 'The base worktree is removed');
