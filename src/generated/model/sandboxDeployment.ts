@@ -4,13 +4,19 @@
  * Volcano API
  * Public API for Volcano clients, SDKs, and CLI tooling (Port 8000).
  *
- * This specification intentionally excludes first-party/internal APIs. See api/openapi-internal.yaml for non-public internal and Builder operations.
+ * This specification intentionally excludes first-party/internal APIs. See api/openapi-internal.yaml for non-public internal operations.
  * OpenAPI spec version: 3.0.0
  */
 
 export interface SandboxDeployment {
   id: string;
   status: string;
+  /**
+     * Platform failure code recorded for this deployment.
+     * @maxLength 64
+     * @pattern ^[a-z][a-z0-9_]*$
+     */
+  error_code?: string;
   created_at: string;
   updated_at: string;
 }

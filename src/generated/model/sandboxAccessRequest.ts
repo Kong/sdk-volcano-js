@@ -4,7 +4,7 @@
  * Volcano API
  * Public API for Volcano clients, SDKs, and CLI tooling (Port 8000).
  *
- * This specification intentionally excludes first-party/internal APIs. See api/openapi-internal.yaml for non-public internal and Builder operations.
+ * This specification intentionally excludes first-party/internal APIs. See api/openapi-internal.yaml for non-public internal operations.
  * OpenAPI spec version: 3.0.0
  */
 
@@ -14,6 +14,11 @@ export interface SandboxAccessRequest {
      * @maximum 65532
      */
   port: number;
+  /**
+     * Exact dashboard origin required for a Builder viewport grant. Supplying it for an ordinary sandbox port returns 400.
+     * @maxLength 255
+     */
+  parent_origin?: string;
   /**
      * @minimum 1
      * @maximum 300
