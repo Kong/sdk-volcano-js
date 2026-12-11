@@ -4,12 +4,12 @@
  * Volcano API
  * Public API for Volcano clients, SDKs, and CLI tooling (Port 8000).
  *
- * This specification intentionally excludes first-party/internal APIs. See api/openapi-internal.yaml for non-public internal and Builder operations.
+ * This specification intentionally excludes first-party/internal APIs. See api/openapi-internal.yaml for non-public internal operations.
  * OpenAPI spec version: 3.0.0
  */
 
 /**
- * Memory in MiB. Defaults to 1024 when omitted.
+ * Memory in MiB. Cloud Builder templates require 2048 and default to that size. Other templates default to 1024.
  */
 export type DeploySandboxBodyMemoryMb = typeof DeploySandboxBodyMemoryMb[keyof typeof DeploySandboxBodyMemoryMb];
 
